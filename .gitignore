@@ -11,3 +11,5 @@ auto-save-list/
 projectile-bookmarks.eld
 elpa/
 custom.el
+transient/
+projectile-frecency.eld
