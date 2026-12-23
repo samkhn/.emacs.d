@@ -60,6 +60,10 @@
   :hook ((compilation-filter . sk/ansi-colorize-buffer)
          (compilation-mode . sk/compilation-hook)))
 
+(defun sk/eglot-quiet ()
+  "Don't pop up documentation at the bottom, only show it with C-h ."
+  (setq-local eldoc-display-functions '(eldoc-display-in-buffer)))
+
 ;; To start it automatically: (add-hook 'c-mode-hook 'eglot-ensure)
 ;; and the same for c++, zig, rust, go, python
 (use-package eglot
@@ -76,6 +80,7 @@
         '(:documentHighlightProvider       ; no request each time the cursor rests
           :inlayHintProvider               ; no inline type hints
           :documentOnTypeFormattingProvider))
+  :hook (eglot-managed-mode . sk/eglot-quiet)
   :config
   (fset #'jsonrpc--log-event #'ignore)
   (add-to-list 'eglot-server-programs
